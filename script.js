@@ -4,6 +4,7 @@ const expense = document.getElementById("expense");
 const category = document.getElementById("category");
 
 const expenseList = document.querySelector("ul");
+const expenseQuantity = document.querySelector("aside header p span");
 
 amount.oninput = () => {
   let value = amount.value;
@@ -59,10 +60,26 @@ function expenseAdd(newExpense) {
 
     expenseInfo.append(expenseName, expenseCategory);
 
-    expenseItem.append(expenseIcon, expenseInfo);
+    const expenseAmount = document.createElement("span");
+    expenseAmount.classList.add("expense-amount");
+    expenseAmount.innerHTML = `<small>R$</small>${newExpense.amount
+      .toUpperCase()
+      .replace("R$", "")}`;
+
+    const removeIcon = document.createElement("img");
+    removeIcon.classList.add("remove-icon");
+    removeIcon.setAttribute("src", "img/remove.svg");
+    removeIcon.setAttribute("alt", "Remover despesa");
+
+    expenseItem.append(expenseIcon, expenseInfo, expenseAmount, removeIcon);
+
     expenseList.append(expenseItem);
+
+    updateTotals();
   } catch (error) {
     alert("Erro ao adicionar despesa. Por favor, tente novamente.");
     console.error("Erro ao adicionar despesa:", error);
   }
 }
+
+
