@@ -4,6 +4,7 @@ const expense = document.getElementById("expense");
 const category = document.getElementById("category");
 
 const expenseList = document.querySelector("ul");
+const expenseTotal = document.querySelector("aside header h2");
 const expenseQuantity = document.querySelector("aside header p span");
 
 amount.oninput = () => {
@@ -82,4 +83,41 @@ function expenseAdd(newExpense) {
   }
 }
 
+function updateTotals() {
+  try {
+    const items = expenseList.children;
+    expenseQuantity.textContent = `${items.length} ${items.length > 1 ? "despesa" : "despesas"}`;
 
+    let total = 0;
+
+    for (let i = 0; i < items.length; i++) {
+      const itemAmount = items[i].querySelector(".expense-amount");
+      let value = itemAmount.textContent
+        .replace(/[^\d,]/g, "")
+        .replace(",", ".");
+
+      value = parseFloat(value);
+
+      if (isNaN(value)) {
+        return alert(
+          "Erro ao calcular o total. Por favor, verifique os valores das despesas.",
+        );
+      }
+
+      total += Number(value);
+    }
+
+    const symbolBRL = document.createElement("small");
+    symbolBRL.textContent = "R$";
+
+    total = formatCurrencyBRL(total).toUpperCase().replace("R$", "");
+
+    expenseTotal.innerHTML = "";
+    expenseTotal.append(symbolBRL, total);
+
+    
+  } catch (error) {
+    console.log(error);
+    alert("Erro ao atualizar totais. Por favor, tente novamente.");
+  }
+}
