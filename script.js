@@ -76,6 +76,8 @@ function expenseAdd(newExpense) {
 
     expenseList.append(expenseItem);
 
+    clearForm();
+
     updateTotals();
   } catch (error) {
     alert("Erro ao adicionar despesa. Por favor, tente novamente.");
@@ -114,10 +116,24 @@ function updateTotals() {
 
     expenseTotal.innerHTML = "";
     expenseTotal.append(symbolBRL, total);
-
-    
   } catch (error) {
     console.log(error);
     alert("Erro ao atualizar totais. Por favor, tente novamente.");
   }
+}
+
+expenseList.addEventListener("click", (event) => {
+  if (event.target.classList.contains("remove-icon")) {
+    const item = event.target.closest(".expense");
+    item.remove();
+  }
+  updateTotals();
+});
+
+function clearForm() {
+  expense.value = "";
+  category.value = "";
+  amount.value = "";
+
+  expense.focus();
 }
